@@ -4,6 +4,8 @@ import api from '@/lib/api';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import Sidebar from '@/components/Sidebar';
+import Header from '@/components/Header';
+import { Home, Briefcase, Users, Warehouse, Siren } from 'lucide-react';
 
 // ฟังก์ชันดึงข้อมูลโปรไฟล์ตัวเอง
 const fetchMe = async () => {
@@ -13,11 +15,12 @@ const fetchMe = async () => {
 
 // สร้างรายการเมนูสำหรับ Admin
 const adminMenuItems = [
-    { href: '/admin', label: 'Overview' },
-    { href: '/admin/jobs', label: 'Job Management' },
-    { href: '/admin/users', label: 'User Management' },
-    { href: '/admin/inventory', label: 'Inventory' },
-];
+    { href: '/admin', label: 'Overview', icon: Home },
+    { href: '/admin/jobs', label: 'Job Management', icon: Briefcase },
+    { href: '/admin/users', label: 'User Management', icon: Users },
+    { href: '/admin/inventory', label: 'Inventory', icon: Warehouse },
+    { href: '/admin/problem-reports', label: 'Problem Reports', icon: Siren },
+]
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     const router = useRouter();
@@ -35,11 +38,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
 
     return (
-        <div className="flex h-screen overflow-hidden">
-            <Sidebar menuItems={adminMenuItems} user={user}/>
-            <main className="flex-1 p-3 overflow-y-auto">
-                {children}
-            </main>
+        // ✅ 1. เปลี่ยน div หลักให้เป็น flex-row (หรือ flex เฉยๆ)
+        <div className="flex min-h-screen w-full bg-muted/40">
+            <Sidebar menuItems={adminMenuItems} user={user} />
+            {/* ✅ 2. สร้าง div ครอบ Header และ main content */}
+            <div className="flex flex-col flex-1">
+                <Header menuItems={adminMenuItems} />
+                <main className="flex-1 p-4 sm:px-6 sm:py-6">
+                    {children}
+                </main>
+            </div>
         </div>
     );
 }

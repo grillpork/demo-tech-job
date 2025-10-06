@@ -17,18 +17,18 @@ interface UserInfoBoxProps {
 
 export default function UserInfoBox({ user }: UserInfoBoxProps) {
   return (
-    <Card className="mb-4">
+    <div className="mb-4">
       <CardContent className="p-4 flex items-center gap-4">
-        <Avatar className="h-12 w-12">
+        <Avatar className="h-8 w-8">
           <AvatarImage src={user.imageUrl || undefined} alt={user.name} />
           <AvatarFallback>{user.name.substring(0, 2).toUpperCase()}</AvatarFallback>
         </Avatar>
         <div className="text-sm">
           <p className="font-semibold">{user.name}</p>
-          <p className="text-gray-500">{user.email}</p>
-          <p className="text-gray-500">{user.position?.name || "No position"}</p>
+          <p className="text-gray-500 text-xs">{user.email}</p>
+          <p className="text-gray-500 ">{user.position?.name || "No position"}</p>
         </div>
       </CardContent>
-    </Card>
+    </div>
   );
 }
